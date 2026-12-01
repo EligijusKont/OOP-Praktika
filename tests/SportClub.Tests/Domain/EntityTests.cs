@@ -1,6 +1,6 @@
 using SportClub.Core.Domain;
 
-namespace SportClub.Test.Domain;
+namespace SportClub.Tests.Domain;
 
 public class EntityTests
 {

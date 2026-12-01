@@ -1,6 +1,6 @@
 namespace SportClub.Core.Domain;
 
-public enum SuspentionStatus
+public enum SuspensionStatus
 {
     Pending,
     Approved,
