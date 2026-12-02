@@ -32,7 +32,7 @@ public class EntityTests
     public void AssignId_Zero_Throws()
     {
         var entity = new TestEntity();
-        
+
         Assert.Throws<ArgumentOutOfRangeException>(() => entity.AssignId(0));
     }
 }

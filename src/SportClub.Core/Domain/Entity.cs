@@ -10,7 +10,7 @@ public abstract class Entity
 
         if (Id != 0)
             throw new InvalidOperationException("Id jau priskirtas.");
-        
+
         Id = id;
     }
 }
