@@ -8,6 +8,7 @@ public sealed class AppServices : IDisposable
 {
     private readonly SqliteSession _session;
 
+    public IClock Clock { get; }
     public AuthService Auth { get; }
     public UserService Users { get; }
     public PlanService Plans { get; }
@@ -20,6 +21,7 @@ public sealed class AppServices : IDisposable
 
     public AppServices(string connectionString, IClock clock)
     {
+        Clock = clock;
         _session = new SqliteSession(connectionString);
         var hasher = new Pbkdf2PasswordHasher();
         new DatabaseInitializer(_session, hasher, clock).EnsureCreated();

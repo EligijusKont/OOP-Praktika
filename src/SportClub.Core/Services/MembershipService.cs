@@ -56,6 +56,9 @@ public class MembershipService
 
     public Membership? GetCurrent(int memberId) => _memberships.GetLatestForMember(memberId);
 
+    public Membership GetById(int membershipId) =>
+        _memberships.GetById(membershipId) ?? throw new NotFoundException("Narystė nerasta.");
+
     public IReadOnlyList<Membership> GetHistory(int memberId) => _memberships.GetForMember(memberId);
 
     public IReadOnlyList<Payment> GetPayments(int memberId) => _payments.GetForMember(memberId);

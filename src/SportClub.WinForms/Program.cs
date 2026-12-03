@@ -1,16 +1,49 @@
+using SportClub.Core.Domain;
+using SportClub.Core.Services;
+using SportClub.Data;
+using SportClub.WinForms.Forms;
+using SportClub.WinForms.Helpers;
+
 namespace SportClub.WinForms;
 
-static class Program
+internal static class Program
 {
-    /// <summary>
-    ///  The main entry point for the application.
-    /// </summary>
     [STAThread]
-    static void Main()
+    private static void Main()
     {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
         ApplicationConfiguration.Initialize();
-        Application.Run(new Form1());
+        Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+        Application.ThreadException += (_, e) => Ui.ShowError(e.Exception);
+
+        try
+        {
+            var databasePath = Path.Combine(AppContext.BaseDirectory, "sportclub.db");
+            using var app = new AppServices($"Data Source={databasePath}", new SystemClock());
+            RunLoginLoop(app);
+        }
+        catch (Exception ex)
+        {
+            Ui.ShowError(ex);
+        }
+    }
+
+    private static void RunLoginLoop(AppServices app)
+    {
+        while (true)
+        {
+            using var login = new LoginForm(app);
+            if (login.ShowDialog() != DialogResult.OK || login.LoggedInUser is null)
+                return;
+
+            using MainFormBase main = login.LoggedInUser switch
+            {
+                Admin admin => new AdminForm(app, admin),
+                Manager manager => new ManagerForm(app, manager),
+                Member member => new MemberForm(app, member),
+                _ => throw new InvalidOperationException("Nežinoma rolė.")
+            };
+            if (main.ShowDialog() != DialogResult.Retry)
+                return;
+        }
     }
 }
